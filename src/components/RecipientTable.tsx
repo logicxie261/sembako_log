@@ -120,48 +120,62 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
     >
       {/* Laporan Khusus Cetak / PDF (A4 Landscape, terpisah dari tampilan layar) */}
       <div className="print-only">
-        <div className="flex items-end justify-between gap-4 pb-3 mb-3 border-b-2 border-emerald-800">
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              LAPORAN DATA PENERIMA SEMBAKO
-            </h1>
-            <p className="text-[11px] text-slate-600 mt-0.5 tabular-nums">
-              Dicetak: {printTimestamp} · Filter: {filterLabel}
-              {searchQuery.trim() ? ` · Pencarian: "${searchQuery.trim()}"` : ''}
-            </p>
-          </div>
-          <div className="flex items-center gap-3 text-[11px] tabular-nums border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 shrink-0">
-            <span>
-              Total: <strong className="text-slate-900">{total}</strong>
-            </span>
-            <span className="text-slate-300">|</span>
-            <span>
-              Tersalurkan: <strong className="text-emerald-800">{received}</strong>
-            </span>
-            <span className="text-slate-300">|</span>
-            <span>
-              Belum: <strong className="text-amber-800">{pending}</strong>
-            </span>
-            <span className="text-slate-300">|</span>
-            <span>
-              Foto: <strong className="text-slate-900">{totalPhotos}</strong>
-            </span>
-          </div>
+        <div className="pb-2.5 mb-3 border-b-2 border-emerald-800">
+          <table className="w-full border-collapse">
+            <tbody>
+              <tr>
+                <td className="align-bottom text-left pr-4">
+                  <h1 className="text-base font-extrabold tracking-tight text-slate-900">
+                    LAPORAN DATA PENERIMA SEMBAKO
+                  </h1>
+                  <p className="text-[11px] text-slate-600 mt-0.5 tabular-nums">
+                    Dicetak: {printTimestamp} · Filter: {filterLabel}
+                    {searchQuery.trim() ? ` · Pencarian: "${searchQuery.trim()}"` : ''}
+                  </p>
+                </td>
+                <td className="align-bottom text-right">
+                  <div className="inline-block text-[11px] tabular-nums border border-slate-300 rounded-md px-3 py-1.5 bg-slate-50 whitespace-nowrap">
+                    Total: <strong className="text-slate-900">{total}</strong>
+                    <span className="mx-2 text-slate-300">|</span>
+                    Tersalurkan: <strong className="text-emerald-800">{received}</strong>
+                    <span className="mx-2 text-slate-300">|</span>
+                    Belum: <strong className="text-amber-800">{pending}</strong>
+                    <span className="mx-2 text-slate-300">|</span>
+                    Foto: <strong className="text-slate-900">{totalPhotos}</strong>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <table className="print-report-table text-left">
+          <colgroup>
+            <col style={{width: '5%'}} />
+            <col style={{width: '20%'}} />
+            <col style={{width: '23%'}} />
+            <col style={{width: '14%'}} />
+            <col style={{width: '24%'}} />
+            <col style={{width: '14%'}} />
+          </colgroup>
           <thead>
-            <tr className="bg-emerald-800 text-white text-[11px] font-bold">
-              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[46px]">No</th>
-              <th className="py-2.5 px-3 border border-emerald-900 w-[20%]">Nama Penerima</th>
-              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[196px]">
+            <tr className="bg-emerald-50 text-slate-900 text-[11px] font-bold">
+              <th className="py-2.5 px-2 text-center border border-slate-400 border-b-2 border-b-emerald-800">
+                No
+              </th>
+              <th className="py-2.5 px-2.5 border border-slate-400 border-b-2 border-b-emerald-800">
+                Nama Penerima
+              </th>
+              <th className="py-2.5 px-2 text-center border border-slate-400 border-b-2 border-b-emerald-800">
                 Dokumentasi Foto
               </th>
-              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[13%]">
+              <th className="py-2.5 px-2 text-center border border-slate-400 border-b-2 border-b-emerald-800">
                 Status Penyaluran
               </th>
-              <th className="py-2.5 px-3 border border-emerald-900">Catatan</th>
-              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[14%]">
+              <th className="py-2.5 px-2.5 border border-slate-400 border-b-2 border-b-emerald-800">
+                Catatan
+              </th>
+              <th className="py-2.5 px-2 text-center border border-slate-400 border-b-2 border-b-emerald-800">
                 Waktu Pencatatan
               </th>
             </tr>
@@ -187,13 +201,13 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
                     key={`print-${item.id}`}
                     className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}
                   >
-                    <td className="py-2.5 px-2 text-center align-middle font-mono text-[11px] font-bold text-slate-700 border border-slate-300 tabular-nums">
+                    <td className="py-2 px-1.5 text-center font-mono text-[11px] font-bold text-slate-700 border border-slate-300 tabular-nums">
                       {displayNo}
                     </td>
-                    <td className="py-2.5 px-3 align-middle font-bold text-[12px] text-slate-900 leading-snug break-words border border-slate-300">
+                    <td className="py-2 px-2.5 font-bold text-[11.5px] text-slate-900 leading-snug border border-slate-300">
                       {item.name}
                     </td>
-                    <td className="py-2.5 px-2 text-center align-middle border border-slate-300">
+                    <td className="py-2 px-2 text-center border border-slate-300">
                       {item.photo ? (
                         <div className="print-photo-frame">
                           <img
@@ -207,21 +221,21 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
                         <span className="text-[11px] italic text-slate-400">—</span>
                       )}
                     </td>
-                    <td className="py-2.5 px-2 text-center align-middle border border-slate-300">
+                    <td className="py-2 px-1.5 text-center border border-slate-300">
                       <span
-                        className={`inline-block px-2.5 py-1 rounded-md text-[10px] font-bold border ${
+                        className={`inline-block px-2 py-1 rounded text-[10px] font-bold border whitespace-nowrap ${
                           isReceived
-                            ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
-                            : 'bg-amber-50 text-amber-900 border-amber-300'
+                            ? 'bg-emerald-50 text-emerald-900 border-emerald-400'
+                            : 'bg-amber-50 text-amber-900 border-amber-400'
                         }`}
                       >
                         {isReceived ? 'Sudah Diterima' : 'Belum Diterima'}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 align-middle text-[11px] text-slate-700 whitespace-pre-line break-words leading-relaxed border border-slate-300">
+                    <td className="py-2 px-2.5 text-[11px] text-slate-700 whitespace-pre-line leading-relaxed border border-slate-300">
                       {noteText || '-'}
                     </td>
-                    <td className="py-2.5 px-2 text-center align-middle font-mono text-[10px] text-slate-600 border border-slate-300 tabular-nums">
+                    <td className="py-2 px-1.5 text-center font-mono text-[10px] text-slate-600 border border-slate-300 tabular-nums">
                       {formatPrintTimestamp(item.updatedAt || item.createdAt)}
                     </td>
                   </tr>
@@ -231,11 +245,19 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
           </tbody>
         </table>
 
-        <div className="flex items-center justify-between text-[10px] text-slate-500 mt-3 pt-2 border-t border-slate-200 tabular-nums">
-          <span>Sembako Warga · Dicetak langsung dari penyimpanan lokal browser.</span>
-          <span>
-            Menampilkan {filtered.length} dari {total} penerima
-          </span>
+        <div className="mt-2.5 pt-2 border-t border-slate-200 text-[10px] text-slate-500 tabular-nums">
+          <table className="w-full border-collapse">
+            <tbody>
+              <tr>
+                <td className="text-left">
+                  Sembako Warga · Dicetak langsung dari penyimpanan lokal browser.
+                </td>
+                <td className="text-right">
+                  Menampilkan {filtered.length} dari {total} penerima
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
