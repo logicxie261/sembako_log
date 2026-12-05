@@ -1,0 +1,507 @@
+{
+    "app":  "DataPenerimaSembako",
+    "exportedAt":  "2026-12-05T08:02:13.4170781Z",
+    "count":  50,
+    "data":  [
+                 {
+                     "id":  "seed_001",
+                     "name":  "BU LIA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432400000,
+                     "updatedAt":  1796432400000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_002",
+                     "name":  "TINI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432460000,
+                     "updatedAt":  1796432460000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_003",
+                     "name":  "ASEP BU ENTIN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432520000,
+                     "updatedAt":  1796432520000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_004",
+                     "name":  "PA OPA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432580000,
+                     "updatedAt":  1796432580000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_005",
+                     "name":  "ENAH",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432640000,
+                     "updatedAt":  1796432640000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_006",
+                     "name":  "AGUS RUKMANA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432700000,
+                     "updatedAt":  1796432700000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_007",
+                     "name":  "MA POPON",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432760000,
+                     "updatedAt":  1796432760000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_008",
+                     "name":  "YEYEN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432820000,
+                     "updatedAt":  1796432820000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_009",
+                     "name":  "OLAS",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432880000,
+                     "updatedAt":  1796432880000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_010",
+                     "name":  "RUKMANA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796432940000,
+                     "updatedAt":  1796432940000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_011",
+                     "name":  "IIS RUKMANA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433000000,
+                     "updatedAt":  1796433000000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_012",
+                     "name":  "UPAR",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433060000,
+                     "updatedAt":  1796433060000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_013",
+                     "name":  "BU TATI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433120000,
+                     "updatedAt":  1796433120000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_014",
+                     "name":  "BU ROSI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433180000,
+                     "updatedAt":  1796433180000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_015",
+                     "name":  "BU ENING",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433240000,
+                     "updatedAt":  1796433240000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_016",
+                     "name":  "DENI RUKMANA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433300000,
+                     "updatedAt":  1796433300000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_017",
+                     "name":  "BU MASRI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433360000,
+                     "updatedAt":  1796433360000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_018",
+                     "name":  "PA SUKANDA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433420000,
+                     "updatedAt":  1796433420000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_019",
+                     "name":  "PA BEKTI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433480000,
+                     "updatedAt":  1796433480000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_020",
+                     "name":  "BU ANI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433540000,
+                     "updatedAt":  1796433540000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_021",
+                     "name":  "BU AI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433600000,
+                     "updatedAt":  1796433600000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_022",
+                     "name":  "RENI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433660000,
+                     "updatedAt":  1796433660000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_023",
+                     "name":  "EPUL IDA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433720000,
+                     "updatedAt":  1796433720000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_024",
+                     "name":  "EMPAT",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433780000,
+                     "updatedAt":  1796433780000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_025",
+                     "name":  "TITIN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433840000,
+                     "updatedAt":  1796433840000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_026",
+                     "name":  "TINA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433900000,
+                     "updatedAt":  1796433900000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_027",
+                     "name":  "AGAM",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796433960000,
+                     "updatedAt":  1796433960000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_028",
+                     "name":  "ENENG",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434020000,
+                     "updatedAt":  1796434020000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_029",
+                     "name":  "AGUS SUBRATA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434080000,
+                     "updatedAt":  1796434080000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_030",
+                     "name":  "MIMIN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434140000,
+                     "updatedAt":  1796434140000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_031",
+                     "name":  "NURUL",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434200000,
+                     "updatedAt":  1796434200000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_032",
+                     "name":  "RONI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434260000,
+                     "updatedAt":  1796434260000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_033",
+                     "name":  "ASEP YULI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434320000,
+                     "updatedAt":  1796434320000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_034",
+                     "name":  "BU INA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434380000,
+                     "updatedAt":  1796434380000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_035",
+                     "name":  "BU INI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434440000,
+                     "updatedAt":  1796434440000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_036",
+                     "name":  "PA OJING",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434500000,
+                     "updatedAt":  1796434500000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_037",
+                     "name":  "PA EDIH",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434560000,
+                     "updatedAt":  1796434560000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_038",
+                     "name":  "BU SITI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434620000,
+                     "updatedAt":  1796434620000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_039",
+                     "name":  "BU JEJE",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434680000,
+                     "updatedAt":  1796434680000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_040",
+                     "name":  "BU RATNA",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434740000,
+                     "updatedAt":  1796434740000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_041",
+                     "name":  "BU YOYOH",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434800000,
+                     "updatedAt":  1796434800000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_042",
+                     "name":  "PA ADE ALEX",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434860000,
+                     "updatedAt":  1796434860000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_043",
+                     "name":  "BU ECIN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434920000,
+                     "updatedAt":  1796434920000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_044",
+                     "name":  "BU AMEL",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796434980000,
+                     "updatedAt":  1796434980000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_045",
+                     "name":  "PA AJI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435040000,
+                     "updatedAt":  1796435040000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_046",
+                     "name":  "PA DENI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435100000,
+                     "updatedAt":  1796435100000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_047",
+                     "name":  "PA DEDE",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435160000,
+                     "updatedAt":  1796435160000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_048",
+                     "name":  "PA AMIR",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435220000,
+                     "updatedAt":  1796435220000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_049",
+                     "name":  "PA IAN",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435280000,
+                     "updatedAt":  1796435280000,
+                     "seeded":  true
+                 },
+                 {
+                     "id":  "seed_050",
+                     "name":  "BU NUR SITI",
+                     "note":  "",
+                     "status":  "belum",
+                     "photo":  "",
+                     "createdAt":  1796435340000,
+                     "updatedAt":  1796435340000,
+                     "seeded":  true
+                 }
+             ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sembako Warga",
+  "description": "Aplikasi PWA pencatatan penyaluran sembako lengkap dengan foto dokumentasi, ekspor Excel bergambar, dan penyimpanan lokal browser yang menjaga privasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

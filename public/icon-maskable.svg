@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Full-bleed background for maskable safe-zone cropping -->
+  <rect width="512" height="512" fill="#047857"/>
+  <!-- Artwork centered inside safe 70% area -->
+  <g transform="translate(76, 76) scale(0.703125)">
+    <path d="M128 192L256 124L384 192V334C384 345.046 377.779 355.146 367.921 360.119L269.421 409.805C260.967 414.069 251.033 414.069 242.579 409.805L144.079 360.119C134.221 355.146 128 345.046 128 334V192Z" fill="#ECFDF5"/>
+    <path d="M128 192L256 256L384 192" stroke="#047857" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 256V412" stroke="#047857" stroke-width="18" stroke-linecap="round"/>
+    <path d="M192 158L320 222" stroke="#059669" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="358" cy="344" r="68" fill="#064E3B"/>
+    <circle cx="358" cy="344" r="56" fill="#10B981"/>
+    <path d="M332 345L350 363L386 325" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
