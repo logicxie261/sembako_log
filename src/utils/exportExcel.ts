@@ -62,13 +62,13 @@ async function preparePhotoForExcel(
   const dims = await getImageDimensions(dataUrl);
   const approxBytes = (dataUrl.length * 3) / 4;
   const supported = extension === 'jpeg' || extension === 'png' || extension === 'gif';
-  const alreadySmall = dims.width <= 480 && dims.height <= 480 && approxBytes <= 90000;
+  const alreadySmall = dims.width <= 720 && dims.height <= 720 && approxBytes <= 180000;
 
   if (supported && alreadySmall && dims.width > 1 && dims.height > 1) {
     return {dataUrl, width: dims.width, height: dims.height};
   }
 
-  const maxSize = 480;
+  const maxSize = 720;
   const scale = Math.min(maxSize / dims.width, maxSize / dims.height, 1);
   const width = Math.max(1, Math.round(dims.width * scale));
   const height = Math.max(1, Math.round(dims.height * scale));
@@ -79,13 +79,15 @@ async function preparePhotoForExcel(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas tidak tersedia');
 
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
 
   const img = await loadImageElement(dataUrl);
   ctx.drawImage(img, 0, 0, width, height);
 
-  const normalized = canvas.toDataURL('image/jpeg', 0.7);
+  const normalized = canvas.toDataURL('image/jpeg', 0.78);
   canvas.width = 0;
   canvas.height = 0;
 
@@ -105,7 +107,7 @@ async function addPhotoToWorksheet(
     const extension = photoExtension(prepared.dataUrl);
     if (!extension || prepared.width <= 1 || prepared.height <= 1) return false;
 
-    const maxSize = 96;
+    const maxSize = 170;
     const scale = Math.min(maxSize / prepared.width, maxSize / prepared.height, 1);
     const width = Math.max(1, Math.round(prepared.width * scale));
     const height = Math.max(1, Math.round(prepared.height * scale));
@@ -115,10 +117,10 @@ async function addPhotoToWorksheet(
       extension,
     });
 
-    const cellWidthPx = 131;
-    const cellHeightPx = (rowHeightPt || 86) * (96 / 72);
-    const offsetX = Math.max(2, (cellWidthPx - width) / 2);
-    const offsetY = Math.max(2, (cellHeightPx - height) / 2);
+    const cellWidthPx = 201;
+    const cellHeightPx = (rowHeightPt || 146) * (96 / 72);
+    const offsetX = Math.max(4, (cellWidthPx - width) / 2);
+    const offsetY = Math.max(4, (cellHeightPx - height) / 2);
     const emuPerPx = 9525;
 
     worksheet.addImage(imageId, {
@@ -170,7 +172,7 @@ export async function exportRecipientsToExcel(
     });
 
     worksheet.properties.defaultRowHeight = 20;
-    const widths = [6, 26, 18, 20, 34, 20];
+    const widths = [6, 28, 28, 18, 34, 20];
     widths.forEach((width, i) => {
       worksheet.getColumn(i + 1).width = width;
     });
@@ -270,8 +272,8 @@ export async function exportRecipientsToExcel(
             .reduce((totalLines, line) => totalLines + Math.max(1, Math.ceil(line.length / 38)), 0)
         : 1;
       let rowHeight = Math.max(32, noteLines * 15 + 10);
-      if (item.photo) rowHeight = Math.max(rowHeight, 86);
-      row.height = Math.min(rowHeight, 220);
+      if (item.photo) rowHeight = Math.max(rowHeight, 146);
+      row.height = Math.min(rowHeight, 260);
 
       for (let c = 1; c <= 6; c++) {
         const cell = row.getCell(c);

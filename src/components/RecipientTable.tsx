@@ -41,6 +41,17 @@ function formatTimestamp(ts: number): string {
   );
 }
 
+function formatPrintTimestamp(ts: number): string {
+  if (!ts) return '-';
+  return new Date(ts).toLocaleString('id-ID', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 export const RecipientTable: React.FC<RecipientTableProps> = ({
   recipients,
   filter,
@@ -79,6 +90,9 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
   const total = recipients.length;
   const received = recipients.filter((r) => r.status === 'sudah').length;
   const pending = total - received;
+  const totalPhotos = recipients.filter((r) => Boolean(r.photo)).length;
+  const filterLabel =
+    filter === 'sudah' ? 'Sudah Diterima' : filter === 'belum' ? 'Belum Diterima' : 'Semua Data';
 
   const printTimestamp = new Date().toLocaleDateString('id-ID', {
     weekday: 'long',
@@ -104,12 +118,125 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
       id="daftar-penerima"
       className="bg-white rounded-2xl border border-slate-200 overflow-hidden print-table-wrapper"
     >
-      {/* Header Print (hanya muncul saat dicetak / PDF) */}
-      <div className="print-only p-4 border-b border-slate-300">
-        <h1 className="text-xl font-bold text-slate-900">Laporan Data Penerima Sembako</h1>
-        <p className="text-xs text-slate-600 mt-1 tabular-nums">
-          Dicetak: {printTimestamp} · Total: {total} · Sudah: {received} · Belum: {pending}
-        </p>
+      {/* Laporan Khusus Cetak / PDF (A4 Landscape, terpisah dari tampilan layar) */}
+      <div className="print-only">
+        <div className="flex items-end justify-between gap-4 pb-3 mb-3 border-b-2 border-emerald-800">
+          <div>
+            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+              LAPORAN DATA PENERIMA SEMBAKO
+            </h1>
+            <p className="text-[11px] text-slate-600 mt-0.5 tabular-nums">
+              Dicetak: {printTimestamp} · Filter: {filterLabel}
+              {searchQuery.trim() ? ` · Pencarian: "${searchQuery.trim()}"` : ''}
+            </p>
+          </div>
+          <div className="flex items-center gap-3 text-[11px] tabular-nums border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 shrink-0">
+            <span>
+              Total: <strong className="text-slate-900">{total}</strong>
+            </span>
+            <span className="text-slate-300">|</span>
+            <span>
+              Tersalurkan: <strong className="text-emerald-800">{received}</strong>
+            </span>
+            <span className="text-slate-300">|</span>
+            <span>
+              Belum: <strong className="text-amber-800">{pending}</strong>
+            </span>
+            <span className="text-slate-300">|</span>
+            <span>
+              Foto: <strong className="text-slate-900">{totalPhotos}</strong>
+            </span>
+          </div>
+        </div>
+
+        <table className="print-report-table text-left">
+          <thead>
+            <tr className="bg-emerald-800 text-white text-[11px] font-bold">
+              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[46px]">No</th>
+              <th className="py-2.5 px-3 border border-emerald-900 w-[20%]">Nama Penerima</th>
+              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[196px]">
+                Dokumentasi Foto
+              </th>
+              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[13%]">
+                Status Penyaluran
+              </th>
+              <th className="py-2.5 px-3 border border-emerald-900">Catatan</th>
+              <th className="py-2.5 px-2 text-center border border-emerald-900 w-[14%]">
+                Waktu Pencatatan
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={6}
+                  className="py-8 px-4 text-center text-xs text-slate-500 border border-slate-300"
+                >
+                  Tidak ada data penerima yang cocok dengan filter atau kata kunci pencarian saat
+                  ini.
+                </td>
+              </tr>
+            ) : (
+              filtered.map((item, idx) => {
+                const isReceived = item.status === 'sudah';
+                const displayNo = numberById.get(item.id) || idx + 1;
+                const noteText = String(item.note || '').trim();
+                return (
+                  <tr
+                    key={`print-${item.id}`}
+                    className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}
+                  >
+                    <td className="py-2.5 px-2 text-center align-middle font-mono text-[11px] font-bold text-slate-700 border border-slate-300 tabular-nums">
+                      {displayNo}
+                    </td>
+                    <td className="py-2.5 px-3 align-middle font-bold text-[12px] text-slate-900 leading-snug break-words border border-slate-300">
+                      {item.name}
+                    </td>
+                    <td className="py-2.5 px-2 text-center align-middle border border-slate-300">
+                      {item.photo ? (
+                        <div className="print-photo-frame">
+                          <img
+                            src={item.photo}
+                            alt={`Foto ${item.name}`}
+                            referrerPolicy="no-referrer"
+                            className="print-photo"
+                          />
+                        </div>
+                      ) : (
+                        <span className="text-[11px] italic text-slate-400">—</span>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-2 text-center align-middle border border-slate-300">
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-md text-[10px] font-bold border ${
+                          isReceived
+                            ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
+                            : 'bg-amber-50 text-amber-900 border-amber-300'
+                        }`}
+                      >
+                        {isReceived ? 'Sudah Diterima' : 'Belum Diterima'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 align-middle text-[11px] text-slate-700 whitespace-pre-line break-words leading-relaxed border border-slate-300">
+                      {noteText || '-'}
+                    </td>
+                    <td className="py-2.5 px-2 text-center align-middle font-mono text-[10px] text-slate-600 border border-slate-300 tabular-nums">
+                      {formatPrintTimestamp(item.updatedAt || item.createdAt)}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+
+        <div className="flex items-center justify-between text-[10px] text-slate-500 mt-3 pt-2 border-t border-slate-200 tabular-nums">
+          <span>Sembako Warga · Dicetak langsung dari penyimpanan lokal browser.</span>
+          <span>
+            Menampilkan {filtered.length} dari {total} penerima
+          </span>
+        </div>
       </div>
 
       {/* Toolbar Pencarian, Filter & Ekspor */}
@@ -209,9 +336,9 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
         </div>
       </div>
 
-      {/* Empty State */}
+      {/* Empty State & Daftar Interaktif Layar */}
       {filtered.length === 0 ? (
-        <div className="px-6 py-14 text-center space-y-3">
+        <div className="px-6 py-14 text-center space-y-3 no-print">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
             <Users className="w-6 h-6" />
           </div>
@@ -234,7 +361,7 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
           )}
         </div>
       ) : (
-        <>
+        <div className="no-print">
           {/* Tampilan Tabel Desktop */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -269,7 +396,7 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
                               src={item.photo}
                               alt={`Foto ${item.name}`}
                               referrerPolicy="no-referrer"
-                              className="w-12 h-12 object-cover print-thumb"
+                              className="w-12 h-12 object-cover"
                             />
                           </button>
                         ) : (
@@ -362,7 +489,7 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
                           src={item.photo}
                           alt={`Foto ${item.name}`}
                           referrerPolicy="no-referrer"
-                          className="w-14 h-14 object-cover print-thumb"
+                          className="w-14 h-14 object-cover"
                         />
                       </button>
                     ) : (
@@ -429,7 +556,7 @@ export const RecipientTable: React.FC<RecipientTableProps> = ({
               );
             })}
           </div>
-        </>
+        </div>
       )}
     </section>
   );

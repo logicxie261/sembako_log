@@ -44,8 +44,13 @@
 
 @media print {
   @page {
-    size: landscape;
-    margin: 1cm;
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .no-print {
@@ -59,21 +64,59 @@
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+    font-size: 11px !important;
+  }
+
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .print-table-wrapper {
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
   }
 
-  .print-thumb {
-    max-width: 72px !important;
-    max-height: 72px !important;
+  .print-report-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
   }
 
-  tr {
+  .print-report-table thead {
+    display: table-header-group;
+  }
+
+  .print-report-table tr {
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+
+  .print-photo-frame {
+    width: 168px !important;
+    height: 168px !important;
+    margin: 0 auto !important;
+    padding: 4px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .print-photo {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
   }
 }
 
