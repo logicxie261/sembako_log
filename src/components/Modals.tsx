@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react';
 import {
   Download,
   FileUp,
+  ImageOff,
   ListPlus,
   RotateCcw,
   ShieldCheck,
@@ -58,30 +59,37 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({data, onClose}) => 
 interface ManageDataModalProps {
   open: boolean;
   recordCount: number;
+  photoCount: number;
   onClose: () => void;
   onExportBackup: () => void;
   onImportBackupFile: (file: File) => Promise<void>;
   onOpenNameImport: () => void;
   onRestoreStarterNames: () => Promise<void>;
+  onClearAllPhotos: () => Promise<void>;
   onResetAll: () => Promise<void>;
 }
 
 export const ManageDataModal: React.FC<ManageDataModalProps> = ({
   open,
   recordCount,
+  photoCount,
   onClose,
   onExportBackup,
   onImportBackupFile,
   onOpenNameImport,
   onRestoreStarterNames,
+  onClearAllPhotos,
   onResetAll,
 }) => {
+  const [clearPhotosConfirmStep, setClearPhotosConfirmStep] = useState(0);
+  const [isClearingPhotos, setIsClearingPhotos] = useState(false);
   const [resetConfirmStep, setResetConfirmStep] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!open) return null;
 
   const handleClose = () => {
+    setClearPhotosConfirmStep(0);
     setResetConfirmStep(0);
     onClose();
   };
@@ -99,7 +107,7 @@ export const ManageDataModal: React.FC<ManageDataModalProps> = ({
           <div>
             <h3 className="font-bold text-slate-900 text-base">Kelola & Cadangkan Data</h3>
             <p className="text-xs text-slate-500 tabular-nums">
-              {recordCount} data tersimpan lokal di perangkat ini
+              {recordCount} data · {photoCount} foto tersimpan lokal di perangkat ini
             </p>
           </div>
           <button
@@ -200,9 +208,54 @@ export const ManageDataModal: React.FC<ManageDataModalProps> = ({
               </div>
             </div>
 
-            {/* 4. Reset */}
+            {/* 4. Hapus Semua Foto */}
+            <div className="p-4 space-y-2.5 bg-amber-50/50">
+              <h4 className="font-bold text-sm text-amber-900">4. Hapus Semua Foto</h4>
+              <p className="text-xs text-amber-800 tabular-nums">
+                {photoCount > 0
+                  ? `Menghapus permanen ${photoCount} foto dokumentasi saja. Nama penerima, catatan, dan status penyaluran tetap aman.`
+                  : 'Saat ini belum ada foto dokumentasi yang tersimpan. Nama, catatan, dan status tetap aman.'}
+              </p>
+              <button
+                type="button"
+                disabled={photoCount === 0 || isClearingPhotos}
+                onClick={async () => {
+                  if (photoCount === 0 || isClearingPhotos) return;
+                  if (clearPhotosConfirmStep === 0) {
+                    setResetConfirmStep(0);
+                    setClearPhotosConfirmStep(1);
+                    return;
+                  }
+                  setClearPhotosConfirmStep(0);
+                  setIsClearingPhotos(true);
+                  try {
+                    await onClearAllPhotos();
+                  } finally {
+                    setIsClearingPhotos(false);
+                  }
+                }}
+                className={`w-full py-2.5 px-4 text-white text-xs sm:text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 min-h-[44px] tabular-nums disabled:bg-slate-200 disabled:text-slate-600 disabled:cursor-not-allowed ${
+                  clearPhotosConfirmStep === 1
+                    ? 'bg-amber-900 hover:bg-amber-950'
+                    : 'bg-amber-700 hover:bg-amber-800'
+                }`}
+              >
+                <ImageOff className="w-4 h-4 shrink-0" />
+                <span>
+                  {isClearingPhotos
+                    ? 'Menghapus foto...'
+                    : photoCount === 0
+                      ? 'Tidak Ada Foto Tersimpan'
+                      : clearPhotosConfirmStep === 1
+                        ? `Klik Sekali Lagi untuk Hapus Semua Foto (${photoCount} foto)`
+                        : `Hapus Semua Foto (${photoCount} foto)`}
+                </span>
+              </button>
+            </div>
+
+            {/* 5. Reset */}
             <div className="p-4 space-y-2.5 bg-rose-50/40">
-              <h4 className="font-bold text-sm text-rose-800">4. Hapus Semua Data</h4>
+              <h4 className="font-bold text-sm text-rose-800">5. Hapus Semua Data</h4>
               <p className="text-xs text-rose-700">
                 Menghapus permanen seluruh daftar penerima dan foto dari browser perangkat ini.
               </p>
@@ -210,6 +263,7 @@ export const ManageDataModal: React.FC<ManageDataModalProps> = ({
                 type="button"
                 onClick={async () => {
                   if (resetConfirmStep === 0) {
+                    setClearPhotosConfirmStep(0);
                     setResetConfirmStep(1);
                     return;
                   }

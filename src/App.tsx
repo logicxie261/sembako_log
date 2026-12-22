@@ -14,6 +14,7 @@ import type {FilterMode, RecipientRecord, RecipientStatus, ToastMessage} from '.
 import {exportRecipientsToExcel} from './utils/exportExcel';
 import {
   MAX_IMPORT_RECORDS,
+  clearAllPhotosFromDB,
   clearAllRecordsFromDB,
   deleteRecordFromDB,
   ensurePersistentStorage,
@@ -404,6 +405,27 @@ export default function App() {
     }
   };
 
+  const handleClearAllPhotos = async () => {
+    try {
+      const clearedCount = await clearAllPhotosFromDB();
+      if (clearedCount === 0) {
+        setIsManageOpen(false);
+        showToast('Tidak ada foto dokumentasi untuk dihapus.', 'info');
+        return;
+      }
+      setEditingRecord((prev) => (prev && prev.photo ? {...prev, photo: ''} : prev));
+      setLightboxData(null);
+      await reloadRecords();
+      setIsManageOpen(false);
+      showToast(
+        `${clearedCount} foto dokumentasi berhasil dihapus. Nama, catatan, dan status tetap aman.`,
+        'success'
+      );
+    } catch {
+      showToast('Gagal menghapus foto dari penyimpanan lokal browser.', 'error');
+    }
+  };
+
   const handleResetAll = async () => {
     await clearAllRecordsFromDB();
     markSeedLoaded();
@@ -416,6 +438,7 @@ export default function App() {
   const totalCount = recipients.length;
   const receivedCount = recipients.filter((r) => r.status === 'sudah').length;
   const pendingCount = totalCount - receivedCount;
+  const photoCount = recipients.filter((r) => Boolean(r.photo)).length;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -579,11 +602,13 @@ export default function App() {
       <ManageDataModal
         open={isManageOpen}
         recordCount={recipients.length}
+        photoCount={photoCount}
         onClose={() => setIsManageOpen(false)}
         onExportBackup={handleExportBackup}
         onImportBackupFile={handleImportBackupFile}
         onOpenNameImport={() => setIsNameImportOpen(true)}
         onRestoreStarterNames={handleRestoreStarterNames}
+        onClearAllPhotos={handleClearAllPhotos}
         onResetAll={handleResetAll}
       />
       <NameImportModal

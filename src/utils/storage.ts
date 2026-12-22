@@ -231,6 +231,51 @@ export function clearAllRecordsFromDB(): Promise<void> {
   });
 }
 
+export function clearAllPhotosFromDB(): Promise<number> {
+  const now = Date.now();
+
+  if (storageMode !== 'indexeddb' || !db) {
+    const records = readFallbackRecords();
+    let clearedCount = 0;
+    const updated = records.map((record) => {
+      if (!record.photo) return record;
+      clearedCount++;
+      return {...record, photo: '', updatedAt: now};
+    });
+    if (clearedCount > 0) {
+      writeFallbackRecords(updated);
+    }
+    return Promise.resolve(clearedCount);
+  }
+
+  return new Promise((resolve, reject) => {
+    if (!db) {
+      reject(new Error('Database lokal belum siap'));
+      return;
+    }
+
+    const tx = db.transaction([STORE_NAME], 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    let clearedCount = 0;
+
+    tx.oncomplete = () => resolve(clearedCount);
+    tx.onerror = () => reject(tx.error || new Error('Gagal menghapus foto dari penyimpanan lokal'));
+    tx.onabort = () => reject(tx.error || new Error('Penghapusan foto dibatalkan'));
+
+    const req = store.getAll();
+    req.onsuccess = () => {
+      const results = Array.isArray(req.result) ? req.result : [];
+      for (const raw of results) {
+        const record = raw as RecipientRecord;
+        if (!record || typeof record !== 'object' || !record.photo) continue;
+        store.put({...record, photo: '', updatedAt: now});
+        clearedCount++;
+      }
+    };
+    req.onerror = (event) => reject((event.target as IDBRequest).error);
+  });
+}
+
 function hasSeedFlag(): boolean {
   try {
     return localStorage.getItem(SEED_FLAG_KEY) === '1';
